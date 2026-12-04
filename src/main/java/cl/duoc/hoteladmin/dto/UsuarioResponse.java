@@ -5,6 +5,9 @@ import java.time.LocalDate;
 import cl.duoc.hoteladmin.model.Rol;
 import cl.duoc.hoteladmin.model.Usuario;
 
+/**
+ * Datos que salen hacia el frontend. No incluye la contraseña.
+ */
 public record UsuarioResponse(
         Long id,
         String run,

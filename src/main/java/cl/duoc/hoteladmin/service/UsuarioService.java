@@ -14,6 +14,12 @@ import cl.duoc.hoteladmin.model.Rol;
 import cl.duoc.hoteladmin.model.Usuario;
 import cl.duoc.hoteladmin.repository.UsuarioRepository;
 
+/**
+ * Lógica de negocio de usuarios:
+ *  - RUN y correo únicos (correo en minúsculas, RUN con K mayúscula).
+ *  - Contraseña obligatoria al crear, opcional al editar, siempre encriptada con BCrypt.
+ *  - No se puede eliminar ni quitar el rol al único administrador.
+ */
 @Service
 public class UsuarioService {
 

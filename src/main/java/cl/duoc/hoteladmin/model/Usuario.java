@@ -11,7 +11,9 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
-
+/**
+ * Entidad que Hibernate transforma en la tabla "usuario" de MySQL.
+ */
 @Entity
 @Table(name = "usuario")
 public class Usuario {
@@ -32,6 +34,7 @@ public class Usuario {
     @Column(nullable = false, unique = true, length = 100)
     private String correo;
 
+    // Se guarda encriptada con BCrypt (nunca en texto plano)
     @Column(nullable = false, length = 100)
     private String password;
 

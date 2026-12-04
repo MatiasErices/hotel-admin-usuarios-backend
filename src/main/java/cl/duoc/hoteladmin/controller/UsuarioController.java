@@ -20,9 +20,12 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 
+/**
+ * CRUD de usuarios. Solo rol ADMIN (regla en SecurityConfig).
+ */
 @RestController
 @RequestMapping("/api/v1/usuarios")
-@Tag(name = "Usuarios", description = "CRUD de usuarios del panel de administración")
+@Tag(name = "Usuarios", description = "CRUD de usuarios del panel de administración (solo ADMIN)")
 public class UsuarioController {
 
     private final UsuarioService usuarioService;
@@ -39,7 +42,7 @@ public class UsuarioController {
 
     @Operation(summary = "Ver un usuario", description = "Devuelve el usuario con el id indicado. 404 si no existe.")
     @GetMapping("/{id}")
-    public UsuarioResponse buscarPorId(@PathVariable Long id) {
+    public UsuarioResponse buscarPorId(@PathVariable("id") Long id) {
         return usuarioService.buscarPorId(id);
     }
 
@@ -50,15 +53,15 @@ public class UsuarioController {
         return ResponseEntity.status(HttpStatus.CREATED).body(creado);
     }
 
-    @Operation(summary = "Editar usuario", description = "Actualiza un usuario. La contraseña es opcional: si viene vacía, se mantiene la anterior.")
+    @Operation(summary = "Editar usuario", description = "Actualiza un usuario. La contraseña es opcional: si viene null, se mantiene la anterior.")
     @PutMapping("/{id}")
-    public UsuarioResponse actualizar(@PathVariable Long id, @Valid @RequestBody UsuarioRequest datos) {
+    public UsuarioResponse actualizar(@PathVariable("id") Long id, @Valid @RequestBody UsuarioRequest datos) {
         return usuarioService.actualizar(id, datos);
     }
 
     @Operation(summary = "Eliminar usuario", description = "Elimina un usuario. 204 si se elimina, 404 si no existe, 409 si es el único administrador.")
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> eliminar(@PathVariable Long id) {
+    public ResponseEntity<Void> eliminar(@PathVariable("id") Long id) {
         usuarioService.eliminar(id);
         return ResponseEntity.noContent().build();
     }

@@ -10,6 +10,11 @@ import jakarta.validation.constraints.Past;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
+/**
+ * Datos que llegan desde el frontend para crear o editar un usuario.
+ * Las reglas son las mismas que tenía admin-usuario-form.js en el sitio original.
+ * La contraseña es opcional al editar (si viene null se mantiene la anterior).
+ */
 public record UsuarioRequest(
 
         @NotBlank(message = "El RUN es obligatorio")
@@ -40,15 +45,15 @@ public record UsuarioRequest(
         Rol rol,
 
         @NotBlank(message = "La región es obligatoria")
-        @Size(max = 60)
+        @Size(max = 60, message = "La región no puede superar 60 caracteres")
         String region,
 
         @NotBlank(message = "La comuna es obligatoria")
-        @Size(max = 60)
+        @Size(max = 60, message = "La comuna no puede superar 60 caracteres")
         String comuna,
 
         @NotBlank(message = "La dirección es obligatoria")
-        @Size(max = 150)
+        @Size(max = 150, message = "La dirección no puede superar 150 caracteres")
         String direccion
 ) {
 }
