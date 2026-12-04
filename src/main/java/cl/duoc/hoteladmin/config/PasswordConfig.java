@@ -5,7 +5,7 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
-/** Encriptador de contraseñas (BCrypt) usado al crear usuarios y en el login. */
+/** Encriptador de contraseñas (BCrypt) usado al crear y editar usuarios. */
 @Configuration
 public class PasswordConfig {
 

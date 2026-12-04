@@ -21,11 +21,11 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 
 /**
- * CRUD de usuarios. Solo rol ADMIN (regla en SecurityConfig).
+ * CRUD de usuarios del panel de administración: /api/v1/usuarios
  */
 @RestController
 @RequestMapping("/api/v1/usuarios")
-@Tag(name = "Usuarios", description = "CRUD de usuarios del panel de administración (solo ADMIN)")
+@Tag(name = "Usuarios", description = "CRUD de usuarios del panel de administración")
 public class UsuarioController {
 
     private final UsuarioService usuarioService;

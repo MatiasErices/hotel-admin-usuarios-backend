@@ -22,11 +22,6 @@ public class GlobalExceptionHandler {
         return respuesta(HttpStatus.NOT_FOUND, ex.getMessage(), null);
     }
 
-    @ExceptionHandler(CredencialesInvalidasException.class)
-    public ResponseEntity<Map<String, Object>> manejarCredenciales(CredencialesInvalidasException ex) {
-        return respuesta(HttpStatus.UNAUTHORIZED, ex.getMessage(), null);
-    }
-
     @ExceptionHandler(ReglaNegocioException.class)
     public ResponseEntity<Map<String, Object>> manejarReglaNegocio(ReglaNegocioException ex) {
         return respuesta(HttpStatus.CONFLICT, ex.getMessage(), null);
